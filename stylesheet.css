@@ -1,0 +1,120 @@
+.attendance-chip {
+    spacing: 8px;
+    padding: 1px 8px 2px;
+    border-radius: 11px;
+    background-color: rgba(61, 220, 132, 0.14);
+    border: 1px solid rgba(61, 220, 132, 0.55);
+}
+
+.attendance-chip-warning {
+    background-color: rgba(245, 197, 24, 0.16);
+    border-color: rgba(245, 197, 24, 0.85);
+}
+
+.attendance-chip-critical {
+    background-color: rgba(255, 92, 92, 0.16);
+    border-color: rgba(255, 92, 92, 0.9);
+}
+
+.attendance-hours-col {
+    spacing: 2px;
+}
+
+.attendance-hours,
+.attendance-badge {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.attendance-track,
+.attendance-menu-track,
+.attendance-count-track {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-radius: 99px;
+}
+
+.attendance-track {
+    width: 86px;
+    height: 5px;
+}
+
+.attendance-menu-track,
+.attendance-count-track {
+    width: 230px;
+    height: 8px;
+}
+
+.attendance-count-track {
+    height: 6px;
+}
+
+.attendance-fill {
+    height: 5px;
+    background-color: #3ddc84;
+    border-radius: 99px;
+}
+
+.attendance-menu-track .attendance-fill,
+.attendance-count-track .attendance-fill {
+    height: 8px;
+}
+
+.attendance-count-track .attendance-fill {
+    height: 6px;
+}
+
+.attendance-fill-warning {
+    background-color: #f5c518;
+}
+
+.attendance-fill-critical {
+    background-color: #ff6b6b;
+}
+
+.attendance-normal {
+    color: #b8ffd6;
+}
+
+.attendance-warning {
+    color: #f5c518;
+}
+
+.attendance-critical {
+    color: #ff6b6b;
+}
+
+.attendance-card {
+    spacing: 6px;
+    padding: 4px 2px 2px;
+    min-width: 240px;
+}
+
+.attendance-kicker {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.attendance-menu-row {
+    spacing: 8px;
+}
+
+.attendance-menu-hours {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.attendance-menu-goal,
+.attendance-menu-meta,
+.attendance-menu-line {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.attendance-menu-percent {
+    font-size: 13px;
+    font-weight: bold;
+    color: #3ddc84;
+}
+

@@ -1,0 +1,14 @@
+{
+    "name": "xscreensaver lock button",
+    "description": "launch xscreensaver lock screen",
+    "original-author": "sb@42.fr",
+    "url": "https://42.fr/",
+    "uuid": "lockscreen@42network.org",
+    "shell-version": [
+	"40",
+	"41",
+	"42"
+    ],
+    "gettext-domain": "lockscreen",
+    "version": 1
+}
