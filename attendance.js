@@ -49,8 +49,8 @@ const PopupMenu = imports.ui.popupMenu;
 
 const FETCH_SECONDS = 60;
 const TICK_SECONDS = 15;
-const WARN_SECONDS = 30 * 60;
-const CRIT_SECONDS = 10 * 60;
+const WARN_SECONDS = 90 * 60;
+const CRIT_SECONDS = 45 * 60;
 const LOCK_ROLE = 'xscreensaver lock button Indicator';
 
 const AttendanceButton = GObject_register();
@@ -231,14 +231,12 @@ function GObject_register() {
                 return 'ok';
             }
 
-            _badgeText(snapshot, remaining, level) {
+            _badgeText(snapshot, remaining) {
                 if (snapshot.state === 'none')
                     return 'badger';
-                if (level === 'critical' && (remaining === null || remaining <= 0))
+                if (remaining === null || remaining <= 0 || snapshot.state === 'expired')
                     return 'BADGE';
-                if (level !== 'ok' && remaining !== null && remaining > 0)
-                    return `${Math.ceil(remaining / 60)} min`;
-                return snapshot.badgeAt || 'badger';
+                return formatRemaining(remaining);
             }
 
             _badgeDetail(snapshot, remaining, level) {
@@ -246,7 +244,7 @@ function GObject_register() {
                     return 'Pas de session. Va badger pour en démarrer une.';
                 if (level === 'critical' && (remaining === null || remaining <= 0))
                     return `Session expirée depuis le pointage de ${snapshot.lastBadgeAt}.`;
-                return `Va badger avant ${snapshot.badgeAt}.`;
+                return `Va badger avant ${formatClock(snapshot.expiresAt)}.`;
             }
 
             _leftDetail(snapshot, remaining, level) {
@@ -261,9 +259,9 @@ function GObject_register() {
                 if (level === 'critical' && (remaining === null || remaining <= 0))
                     return "Le temps depuis le dernier pointage n'est pas enregistré.";
                 if (level === 'critical')
-                    return 'Plus que quelques minutes : va badger, sinon ce créneau est perdu.';
+                    return 'Moins de 45 minutes : va badger, sinon ce créneau est perdu.';
                 if (level === 'warning')
-                    return 'Il reste peu de temps avant de devoir badger.';
+                    return 'Moins d’1 h 30 avant de devoir badger.';
                 return '';
             }
 
@@ -275,6 +273,14 @@ function GObject_register() {
                 this._badge.add_style_class_name(style);
             }
         });
+}
+
+function formatClock(iso) {
+    const ms = Date.parse(iso || '');
+    if (Number.isNaN(ms))
+        return '';
+    const date = new Date(ms);
+    return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
 function formatRemaining(seconds) {
@@ -412,7 +418,7 @@ var Extension = class Extension {
         const title = status.level === 'critical' ? 'Badger maintenant' : 'Bientôt le pointage';
         let body;
         if (status.remaining !== null && status.remaining > 0) {
-            body = `Plus que ${formatRemaining(status.remaining)} pour aller badger. Après ${snapshot.badgeAt}, le temps depuis le dernier pointage est perdu.`;
+            body = `Plus que ${formatRemaining(status.remaining)} pour aller badger. Après ${formatClock(snapshot.expiresAt)}, le temps depuis le dernier pointage est perdu.`;
         } else {
             body = `La session a expiré. Le temps depuis ${snapshot.lastBadgeAt} n'est pas enregistré. Va badger.`;
         }

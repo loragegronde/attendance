@@ -387,6 +387,16 @@ def fmt_clock(when):
     return when.astimezone(PARIS).strftime("%H:%M")
 
 
+def fmt_remaining(expires, now):
+    minutes = max(1, int((expires - now).total_seconds() + 59) // 60)
+    hours, rest = divmod(minutes, 60)
+    if hours <= 0:
+        return f"{minutes} min"
+    if rest == 0:
+        return f"{hours} h"
+    return f"{hours} h {rest:02d}"
+
+
 def badge_state(user, presences):
     max_ping = user.get("maxPingInterval") or 0
     open_presences = [item for item in presences or [] if not item.get("endAt")]
@@ -408,7 +418,7 @@ def badge_state(user, presences):
         "state": "active" if expires > now else "expired",
         "expiresAt": expires.isoformat(),
         "savedAt": saved_at.isoformat(),
-        "badgeAt": fmt_clock(expires),
+        "badgeAt": fmt_remaining(expires, now) if expires > now else fmt_clock(expires),
         "lastBadgeAt": fmt_clock(saved_at),
     }
 

@@ -7,8 +7,8 @@
 }
 
 .attendance-chip-warning {
-    background-color: rgba(245, 197, 24, 0.16);
-    border-color: rgba(245, 197, 24, 0.85);
+    background-color: rgba(255, 140, 26, 0.18);
+    border-color: rgba(255, 140, 26, 0.9);
 }
 
 .attendance-chip-critical {
@@ -64,7 +64,7 @@
 }
 
 .attendance-fill-warning {
-    background-color: #f5c518;
+    background-color: #ff8c1a;
 }
 
 .attendance-fill-critical {
@@ -76,7 +76,7 @@
 }
 
 .attendance-warning {
-    color: #f5c518;
+    color: #ff8c1a;
 }
 
 .attendance-critical {
